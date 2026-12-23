@@ -1,16 +1,30 @@
-# Manipur • Chief Minister — 3.4
+# Manipur • Chief Minister — 3.5
 
 A free, offline 3D strategy prototype made with Godot 4.7.2 and Blender 4.3.2. The player governs a simulated Manipur in five-year terms. Original code is MIT and original art is CC BY 4.0. Photographs and photo-mapped adaptations retain their individual licences. See NOTICE.txt for image, geographic data, font and engine credits.
 
-The repository retains its original GPLv3 text in [LICENSE](LICENSE). The v3.4 game code and generator scripts retain their [MIT licence](LICENSE-MIT). See [NOTICE.txt](NOTICE.txt) for asset-specific terms.
+The repository retains its original GPLv3 text in [LICENSE](LICENSE). The v3.5 game code and generator scripts retain their [MIT licence](LICENSE-MIT). See [NOTICE.txt](NOTICE.txt) for asset-specific terms.
 
-![Ima Keithel in the v3.4 game](docs/Ima-Keithel-3.4.png)
+![Museum express in version 3.5](docs/Kangla-3.5.png)
 
 [Android downloads](https://github.com/pastemedia/MANIPUR-DEVELOPMENT-3D-GAME/releases) · [Test results](tests/results.txt) · [Visual review](REVIEW.md)
 
+## New in 3.5
+
+Open **Auto route** on the map. Choose **Museum express** before driving, or after finishing a run. The simulated course follows market blocks to a forecourt inspired by Kangla Museum. The photographs at **Photos** show the museum and Paona Bazaar, both by PP Yoonus. Fifteen source images are available offline. Streets, stops and traffic are game layouts. The course is not a navigation guide.
+
+| Challenge | Riders | Time | Stop tolerance | Monthly grant |
+|---|---:|---:|---:|---:|
+| Local | 3 | 30 seconds | ±2.45 m | ₹25–40 Cr |
+| Museum express | 4 | 27 seconds | ±1.70 m | ₹35–55 Cr |
+
+Tap **Go** to accelerate. Tap **Brake** when the marker reaches the green section. After boarding, start again. Every stop within 0.8 m of centre earns ₹5 Cr on completion. Fund Kangla Palace’s interpretation centre before completing Museum express for an additional ₹10 Cr. Each route pays once per in-game month. Replay for practice. Existing saves retain their local route award.
+
+**Camera** cycles between three views. Riders wave, turn, approach and duck into the vehicle. Walkers have moving knees, elbows, clothes and bags. The taxi and cars have rotating wheel details. The upgraded road has crossings, rain highlights and an illuminated headlight area. Shops have rooftop tanks, drains, trim and photo-textured upper storeys.
+
+On Android, distant walkers and buildings use simplified geometry. Road markings share a single mesh, and the satellite textures use a smaller import format. Battery saver shortens the distance for detailed geometry, reduces traffic and turns off directional shadows. Test captures of the route are available with `godot -- photo heritage`. This screenshot mode stages representative game states without writing the campaign save.
 ## New in 3.4
 
-Open **Ima Keithel** from the map. Tap **Change goods** to cycle a counter between handloom, produce and fish. The **+** button moves the camera closer. **Real photos** opens the two new Imphal photographs and preserves your draft. All thirteen gallery images work offline.
+Open **Ima Keithel** from the map. Tap **Change goods** to cycle a counter between handloom, produce and fish. The **+** button moves the camera closer. **Real photos** opens the two new Imphal photographs and preserves your draft. All fifteen gallery images work offline.
 
 Opening the simulated market costs ₹54 crore once. One confirmed layout per game month is allowed. Later changes are free. The totals apply to Imphal West while the plan operates. The market earns money when the game month advances. Previewing goods never spends funds.
 
@@ -52,7 +66,7 @@ The scene is an imagined daylight development on a licensed photograph of Loktak
 
 ## New in 3.1
 
-Street view and the nearest site on the close map now use 3D landmarks fitted to photographs. Tap **Real photo** in Street view to compare the model with its source. **Photo gallery** on the map and Real photo at Loktak pier open thirteen offline photographs. The six structures use street-facing source imagery, with modeled depth and simplified sides. At wider zoom levels the map keeps its symbolic models. Vehicles, pedestrians and surrounding structures remain stylized. The map uses satellite imagery for the lake. Two lake photos are included in the gallery.
+Street view and the nearest site on the close map now use 3D landmarks fitted to photographs. Tap **Real photo** in Street view to compare the model with its source. **Photo gallery** on the map and Real photo at Loktak pier open fifteen offline photographs. The six structures use street-facing source imagery, with modeled depth and simplified sides. At wider zoom levels the map keeps its symbolic models. Vehicles, pedestrians and surrounding structures remain stylized. The map uses satellite imagery for the lake. Two lake photos are included in the gallery.
 
 The generator scripts use NumPy. From the project directory, run `python3 tools/paona.py` for traffic and street objects and `python3 tools/facades.py` for the six landmark meshes. All inputs for running the game are bundled. Photo coordinates are normalized to reference dimensions at mesh generation. Run `godot --headless --import` before testing. The command `godot -- photo photos` on a graphical Linux session runs the screenshot pass. The source pack contains original image files. Godot imports scaled versions with mipmaps to reduce memory use.
 
@@ -94,14 +108,14 @@ godot --headless -s tests/lake.gd
 godot --headless -s tests/route.gd
 godot --headless -s tests/market.gd
 mkdir -p ../builds
-godot --headless --export-debug Android ../builds/Manipur-CM-3.4.apk
+godot --headless --export-debug Android ../builds/Manipur-CM-3.5.apk
 ```
 
 The Android export requires a matching Godot debug template, JDK, Android platform tools, build tools and a local debug keystore configured in Editor Settings. The export uses the built-in template without Gradle. No keys are included. A graphical session can run `godot -- photo full` on Linux for a scripted screenshot pass in /tmp. It skips loading and saving the campaign.
 
 ## Data and artwork
 
-The game ships with generated assets. To regenerate street assets, run `python3 tools/paona.py` with NumPy installed. Together with tools/market.py and tools/facades.py the generators write 25 binary meshes containing positions, normals, colours and material or animation identifiers. The shader animates arms and legs and switches windows and lamps with daylight. For a desktop render check use `godot -- photo v3` in a graphical Linux session. Test snapshots are written under /tmp. The six-scene isolated renderer is `godot -s tests/street.gd`. To regenerate the models use `blender -b -P tools/models.py`. Blender writes reusable glTF meshes to art. Game code batches the repeated models. Terrain uses a 361 × 361 grid at approximately 750 m per sample, a local equirectangular projection around 93.90° E, 24.70° N, exaggerated elevations and reduced detail at state scale.
+The game ships with generated assets. To regenerate street assets, run `python3 tools/paona.py` with NumPy installed. Together with tools/market.py and tools/facades.py the generators write 31 binary meshes containing positions, normals, colours and material or animation identifiers. The shader animates arms and legs and switches windows and lamps with daylight. For a desktop render check use `godot -- photo v3` in a graphical Linux session. Test snapshots are written under /tmp. The six-scene isolated renderer is `godot -s tests/street.gd`. To regenerate the models use `blender -b -P tools/models.py`. Blender writes reusable glTF meshes to art. Game code batches the repeated models. Terrain uses a 361 × 361 grid at approximately 750 m per sample, a local equirectangular projection around 93.90° E, 24.70° N, exaggerated elevations and reduced detail at state scale.
 
 To reproduce the relief image on Linux, install GDAL, NumPy, SciPy, Pillow and curl. Run the following in a fresh temporary workspace with the project as current directory.
 

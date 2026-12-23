@@ -23,7 +23,7 @@ const ITEMS = [
  ["Flood shelter","Safety",70,2,210,2],["Forest nursery","Nature",38,1,130,4],
  ["Sports academy","Education",100,2,340,2],["Technology park","Trade",225,5,1500,3]]
 const FILE="user://manipur-v1.json"
-var s={"stalls":[],"leased":-1,"ride":-1,"lake":[],"version":1,"survey":-1,"claimed":-1,"streak":0,"contracts":0,"sites":[],"funds":1000,"month":0,"population":3000000,"works":[],"loss":0,
+var s={"museum_month":-1,"stalls":[],"leased":-1,"ride":-1,"lake":[],"version":1,"survey":-1,"claimed":-1,"streak":0,"contracts":0,"sites":[],"funds":1000,"month":0,"population":3000000,"works":[],"loss":0,
  "policy":"Balanced","event":"","wins":0,"sandbox":false,"intro":false,"grant":false,"flood":-1,"land":0,"mandate":0}
 var events=[]
 func has(d,k):
@@ -202,6 +202,7 @@ func restore(path=FILE):
   var stall=data.stalls[j]
   if typeof(stall) not in [TYPE_INT,TYPE_FLOAT] or stall!=int(stall) or stall<0 or stall>2:return false
   data.stalls[j]=int(stall)
+ if not data.has("museum_month"):data.museum_month=-1
  if not data.has("ride"):data.ride=-1
  if not data.has("lake"):data.lake=[]
  if typeof(data.lake)!=TYPE_ARRAY:return false
@@ -227,6 +228,7 @@ func restore(path=FILE):
    if typeof(data[k]) not in [TYPE_INT,TYPE_FLOAT]:return false
    data[k]=int(data[k])
   elif typeof(data[k])!=typeof(s[k]):return false
+ if data.museum_month< -1 or data.museum_month>data.month:return false
  if data.leased< -1 or data.leased>data.month or (data.stalls.is_empty()!=(data.leased==-1)):return false
  if data.flood< -1 or data.flood>=16 or data.month<0:return false
  if data.event=="Monsoon" and data.flood<0:return false
@@ -349,3 +351,10 @@ func lease_market(layout):
  s.stalls=layout.duplicate()
  s.leased=s.month
  return true
+
+func museum_grant(stops,precise):
+ if stops!=4 or precise<0 or precise>4 or s.museum_month==s.month:return 0
+ var bonus=35+precise*5+(10 if 0 in s.sites else 0)
+ s.museum_month=s.month
+ s.funds+=bonus
+ return bonus

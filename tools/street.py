@@ -195,7 +195,9 @@ for i,col in enumerate(['f1ab2a','f7f7ec','a62e29','237e91','d5dadd']):
    radius=.46 if bus else .333
    for spoke in range(6):
     a=spoke*pi/3
-    ball(xx+cos(a)*.105,radius+sin(a)*.105,side*(d*.46+.145),.035,.035,.014,iv,6)
+    tag=xx
+    ball(xx+cos(a)*.127,radius+sin(a)*.127,side*(d*.46+.145),.039,.039,.014,iv,6,13 if bus else 12)
+    tag=0
  box(w*.5+.03,.42,0,.04,.16,.46,'e6c771')
  if bus:
   box(-1.8,1.39,.0,.04,.04,.04,black)
@@ -205,13 +207,24 @@ for i,col in enumerate(['f1ab2a','f7f7ec','a62e29','237e91','d5dadd']):
    box(-2.0,1.72,side*1.2,.92,2.14,.057,black)
    box(-2.0,2.07,side*1.24,.74,1.12,.013,glass,9)
  if not i:box(0,h+.09,0,.52,.17,.25,'ffdd77',2)
+ for side in [-1,1]:
+  box(-.05,.55,side*d*.501,.015,.64,.02,metal)
+  box(.79,.83,side*d*.501,.19,.045,.024,'afaca6')
+  box(w*.5+.019,.348,.581*side,.039,.084,.184,white,2)
+  for p in range(3):box(-w*.5-.012,.634+p*.047,side*d*.31,.038,.017,.295,'ffab71',2)
+  if not bus:
+   box(-.2,h+.011,side*.53,1.73,.036,.04,metal)
+   for t in range(5):box(1.43-.097*t,.99+.088*t,.75*side,.073,.101,.063,col)
+ box(-w*.5-.038,.488,0,.039,.139,.42,'dcddcb')
  save('car'+str(i))
 for i,shirt in enumerate(['ba533a','527e94','e2b239','478981','da8271','e8dfc9']):
  skin=R.choice(['bb7e51','976345','d29b72'])
  if i%2:
+  tag=3
   cloth=["942e54","276c69","752a36"][i//2]
   lathe(0,.114,0,[(0,.22),(.32,.197),(.72,.174),(.85,.162)],cloth,15,0,1.,1.)
   for j in range(7):pole(0,.142+j*.028,0,.221-j*.0016,.013,["e0a94e","e9d2b4","342b4a"][j%3],0,15)
+  tag=0
   for j in range(6):ball(-.05+.025*j,1.179+j*.038,.087-j*.04,.189,.056,.159,["eeb591","f9e9cb","be4773"][i//2])
  pants=R.choice(['304959','463d4d','383031'])
  lathe(0,.85,0,[(0,.157),(.16,.152),(.48,.21),(.57,.13),(.59,0)],shirt,9,0,.72,1)
@@ -236,4 +249,12 @@ for i,shirt in enumerate(['ba533a','527e94','e2b239','478981','da8271','e8dfc9']
  if i%2==0:
   box(-.118,1.08,.184,.156,.33,.17,wood)
   box(-.05,1.279,.194,.056,.35,.05,wood)
+  tag=-2
+  box(.03,.663,-.273,.332,.264,.12,['793c31','214d48','b6753c'][i//2])
+  for u in [-1,1]:box(.034+u*.084,.805,-.27,.022,.144,.018,wood)
+  tag=0
+ for side in [-1,1]:
+  ball(.088,1.648,side*.06,.023,.008,.025,'271912',6)
+  if i%2:ball(-.004,1.558,side*.12,.014,.024,.011,gold,6)
+ ball(-.073,1.62,0,.077,.125,.111,'251f1d',8)
  save('walk'+str(i))

@@ -45,3 +45,17 @@ I used the visible production choices in Anno 1800 and the readable budget forec
 The first pass repeated the same people behind adjacent stalls and aligned district effects as if they applied to separate counters. I replaced those panels with a continuous photographic view, textured the sides of the folded cloth, adjusted the lighting and grouped the figures in a single market total. I verified the wide and close-up views in desktop Godot using the exported APK assets. The background vendors are part of a static photo. The modeled goods still have simplified shapes.
 
 All 154 checks passed. The package includes 25 mesh files and 13 photographs. Its signature matches 3.3. The Android build has not been tested on a physical phone.
+
+## 3.5 street and route review
+
+I used the architectural legibility of Cities: Skylines and the boarding sequences and stopping feedback in Bus Simulator as reference points. These scores are my subjective comparison of the two releases.
+
+| Criterion | 3.4 | 3.5 |
+|---|---:|---:|
+| Street and building resemblance | 6/10 | 7/10 |
+| Traffic and pedestrian animation | 5/10 | 7/10 |
+| Route challenge and progression | 6/10 | 8/10 |
+
+The first render hid the last market block too early. The revised course retains the sidewalk through the final pickup and includes a paved forecourt. I checked each stop in the automated suite and reviewed four images rendered from the exported APK data in desktop Godot. Imphal photographs inform the architecture and clothing. The buildings and motion are stylized, and the course repeats a market block.
+
+The distant block has 5,678 triangles versus 23,442 nearby. A distant walker has 172 versus 1,248 to 2,298 nearby. The APK declined from 102,624,221 to 84,193,076 bytes after changing the import compression of satellite textures. These are geometry and package measurements. Actual Android frame rate, heat and battery consumption have not been measured. The app passed 176 automated checks and the certificate matches version 3.4.

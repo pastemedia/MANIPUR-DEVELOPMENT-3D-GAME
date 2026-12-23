@@ -94,6 +94,40 @@ func _ready():
    await snap("market34")
    get_tree().quit()
    return
+  if OS.get_cmdline_user_args().has("heritage"):
+   enter_route()
+   await snap("paona35")
+   change_route()
+   var r=street
+   set_process(false)
+   r.clock=12.
+   r.accurate=2
+   r.progress=73.5
+   r.boarded=2
+   r.prediction=.5
+   r.started=true
+   r.boarding=.72
+   r.last_stop="Perfect stop   +₹5 Cr"
+   r.pose()
+   refresh_ride()
+   await snap("walk35")
+   r.boarding=0.
+   r.progress=98.
+   r.boarded=3
+   r.prediction=6.
+   r.clock=7.
+   r.pose()
+   refresh_ride()
+   await snap("arrive35")
+   r.boarded=4
+   r.progress=104.
+   r.result="Route complete"
+   r.clock=3.
+   r.pose()
+   refresh_ride()
+   await snap("museum35")
+   get_tree().quit()
+   return
   if OS.get_cmdline_user_args().has("auto"):
    enter_route()
    await snap("auto33")
@@ -1058,7 +1092,7 @@ func show_photo(index):
  open("Photo")
 func photo_panel():
  var credit=Gallery.SOURCES[photograph]
- var names=["Kangla Gate","Shree Govindajee Temple","Nupi Keithel","Imphal War Cemetery","INA Memorial, Moirang","Imphal Airport","Loktak Lake","Loktak Lake • Floating phumdis","Paona Bazaar, Imphal","Imphal • Auto stand","Imphal • Market crowds","Ima Keithel • Handloom","Ima Keithel • Produce and fish"]
+ var names=["Kangla Gate","Shree Govindajee Temple","Nupi Keithel","Imphal War Cemetery","INA Memorial, Moirang","Imphal Airport","Loktak Lake","Loktak Lake • Floating phumdis","Paona Bazaar, Imphal","Imphal • Auto stand","Imphal • Market crowds","Ima Keithel • Handloom","Ima Keithel • Produce and fish","Kangla Museum, Imphal","Paona Bazaar, Imphal"]
  var w=dims.x
  var h=dims.y
  var back=box(modal,0,0,w,h,Color("081c22"),0)
@@ -1159,6 +1193,10 @@ var pedal_text
 var pedal_button
 var ride_cursor
 var ride_return_speed=1
+var switch_button
+func change_route():
+ street.switch_route()
+ redraw()
 func enter_route():
  if street:
   street.hide()
@@ -1175,7 +1213,8 @@ func enter_route():
  climate(0,true)
  open("")
 func cycle_view():
- street.side_view=not street.side_view
+ street.route_camera=(street.route_camera+1)%3
+ street.side_view=street.route_camera==1
  street.pose()
 func ride_action():
  if street.result!="":
@@ -1193,9 +1232,10 @@ func route_hud():
  var w=dims.x
  var h=dims.y
  var head=box(hud,24,22,365,89,NAVY,19)
- txt(head,"IMPHAL    /    PAONA BAZAAR",18,6,338,29,15,MINT)
- txt(head,"Auto-rickshaw route",18,31,340,49,26,PAPER)
- button(hud,"Photos",24,124,162,56,show_photo.bind(8),NAVY,PAPER,"Tourism",18)
+ txt(head,"IMPHAL    /    KANGLA" if street.express else "IMPHAL    /    PAONA BAZAAR",18,6,338,29,15,MINT)
+ txt(head,"Museum express" if street.express else "Auto-rickshaw route",18,31,340,49,26,PAPER)
+ switch_button=button(hud,"Local route" if street.express else "Museum express",24,192,336,58,change_route,GOLD,INK,"flag",18)
+ button(hud,"Photos",24,124,162,56,show_photo.bind(13 if street.express else 14),NAVY,PAPER,"Tourism",18)
  button(hud,"Camera",196,124,164,56,cycle_view,NAVY,GOLD,"rotate",18)
  button(hud,"Map",w-161,22,137,68,visit.bind(tour),NAVY,PAPER,"Districts")
  button(hud,"",w-231,22,60,68,pause_game,NAVY,PAPER,"pause" if speed else "play")
@@ -1214,21 +1254,22 @@ func route_hud():
  refresh_ride()
 func refresh_ride():
  var r=street
- ride_info.text="%d / 3 riders     •     %02d s     •     %d km/h"%[r.boarded,ceili(r.clock),roundi(r.velocity*3.6)]
- ride_cursor.position.x=18+(dims.x-377)*clampf(.5-r.prediction*.09/2.45,0.,1.)
- var cue=absf(r.prediction)<=2.45
+ switch_button.visible=not r.started or r.result!=""
+ ride_info.text="%d / %d riders     •     %02d s     •     %d km/h"%[r.boarded,r.stops.size(),ceili(r.clock),roundi(r.velocity*3.6)]
+ ride_cursor.position.x=18+(dims.x-377)*clampf(.5-r.prediction*.09/r.bay,0.,1.)
+ var cue=absf(r.prediction)<=r.bay
  var text="BRAKE" if r.drive else "GO"
- ride_distance.text="Next passenger   •   %.1f m"%maxf(0.,r.stops[mini(r.boarded,2)]-r.progress)
+ ride_distance.text="Next passenger   •   %.1f m"%maxf(0.,r.stops[mini(r.boarded,r.stops.size()-1)]-r.progress)
  ride_hint.text="Tap GO, then BRAKE when the gold marker enters the green zone."
  if r.result!="":
-  if r.boarded==3 and not r.award:
-   r.award=game.route_grant(r.boarded,r.accurate)
+  if r.boarded==r.stops.size() and not r.award:
+   r.award=game.museum_grant(r.boarded,r.accurate) if r.express else game.route_grant(r.boarded,r.accurate)
    if r.award:save()
    else:r.award=-1
   text="REPLAY"
   ride_distance.text=r.result
   ride_hint.text="Stop inside each yellow bay before time runs out."
-  if r.boarded==3:
+  if r.boarded==r.stops.size():
    ride_hint.text="%d perfect stops   •   "%r.accurate+("₹%d Cr earned"%r.award if r.award>0 else "This month’s grant already collected")
  elif not speed:
   text="RESUME"
@@ -1243,6 +1284,9 @@ func refresh_ride():
   ride_hint.text="Braking for the passenger…"
  elif not r.started:
   ride_distance.text="Pick up 3 riders   •   "+("Practice run" if game.s.ride==game.s.month else "Earn ₹25–40 Cr")
+  if r.express:
+   ride_distance.text="4 riders   •   27 seconds   •   "+("Practice run" if game.s.museum_month==game.s.month else ("Earn ₹45–65 Cr" if 0 in game.s.sites else "Earn ₹35–55 Cr"))
+   ride_hint.text="Smaller bays. Brake in green. Funding Kangla adds ₹10 Cr to your grant."
  pedal_text.text=text
  if pedal_button.get_meta("state","")!=text+str(cue):
   pedal_button.set_meta("state",text+str(cue))

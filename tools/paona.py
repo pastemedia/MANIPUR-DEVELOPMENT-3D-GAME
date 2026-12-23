@@ -11,6 +11,11 @@ def wheel(x,z):
    def p(i,d):return (x+radius*cos(i*pi/9),.25+radius*sin(i*pi/9),z+d)
    face(p(j,-t),p(j+1,-t),p(j+1,t),p(j,t),c)
    for s in (-t,t):tri(p(j,s),p(j+1,s),(x,.25,z+s),c)
+ for j in range(6):
+  g.tag=x
+  a=j*pi/3
+  for side in [-1,1]:ball(x+.106*cos(a),.25+.106*sin(a),z+.103*side,.021,.021,.009,iv,5,11)
+  g.tag=0
 def roof(x1,x2,y,z,rise,c):
  for j in range(16):
   def pt(i,x):return (x,y+rise*sin(i*pi/16),z*cos(i*pi/16))
@@ -61,6 +66,12 @@ ball(.357,1.355,0,.123,.094,.121,'242022')
 for s in (-1,1):
  box(.515,1.,s*.2,.405,.1,.112,'af9878')
  ball(.741,1.,s*.2,.07,.055,.061,'b57a51')
+for j in [-1,1]:
+ box(-1.36,1.253,j*.494,.023,.49,.027,'96947b')
+ box(-1.38,.614,j*.49,.022,.094,.093,'ff2b17',14)
+ box(-1.34,.886,j*.515,.053,.036,.17,'d2b644')
+ box(-.18,.446,j*.619,1.06,.041,.056,'bbad86')
+for j in range(11):box(-1.36,1.424,-.5+j*.10,.019,.015,.055,'d9a752')
 save('auto')
 # UV origin in reference photograph scaled to 1000 x 750.
 def photo(s,z,x,y,w,h,uv,base=20):
@@ -78,7 +89,9 @@ for s in [-1,1]:
   box(10.68*s,1.55*(count+1),z,6.2,3.1*(count+1),5.99,paint,4)
   for k in range(count):
    y=3.15+k*3.1
-   photo(s,z,x,y,5.98,3.08,panels[(j+2*k+(3 if s==1 else 0))%5])
+   if (j+k)%3==2:
+    photo(s,z,x,y,5.98,3.08,[(70,267),(278,246),(276,520),(72,518)],26)
+   else:photo(s,z,x,y,5.98,3.08,panels[(j+2*k+(3 if s==1 else 0))%5])
    box(7.45*s,y,z,.58,.17,6,paint)
    for t in (-2.91,2.91):box(7.47*s,y+1.51,z+t,.31,3.14,.16,paint)
    if k==0 and j%2:
@@ -108,7 +121,16 @@ for s in [-1,1]:
   for j2 in range(10):
    box(6.88*s,3.04,z-2.7+j2*.6,1.42,.092,.599,color if j2%2 else iv)
    box(6.17*s,2.91,z-2.7+j2*.6,.05,.29,.599,color if j2%2 else iv)
-  pole(9*s,3.1*(count+1),z,.84,1.4,metal)
+  top=3.1*(count+1)
+  pole(9*s,top,z,.84,1.4,metal)
+  box(7.51*s,top+.26,z,.21,.53,6,paint)
+  box(7.48*s,top+.57,z,.41,.09,6,iv)
+  if j%2==0:
+   box(s*7.06,4.02,z-1.91,.53,.62,1.04,'c1bbb1')
+   for k in range(6):box(s*6.78,3.82+k*.071,z-1.91,.022,.035,.87,metal)
+   for k in [-1,1]:box(s*7.18,3.62,z-1.91+k*.36,.8,.055,.049,metal)
+   pole(7.104*s,.26,z+2.52,.054,top-.16,metal)
+   for k in range(4):pole(s*9,top+.17+k*.3,z,.861,.051,black)
   box(5.85*s,.13,z,3.29,.26,6.,'cebaa3',6)
   for t in range(8):box(4.23*s,.163,z-2.625+t*.75,.26,.326,.744,iv if t%2 else black)
   box(3.86*s,.056,z,.067,.01,5.98,iv)
@@ -121,7 +143,14 @@ for s in [-1,1]:
    for i in range(12):beam(wire(i),wire(i+1),.015,black)
   pole(4.58*s,.22,z+3,.083,2.55,wood)
   for t in range(14):ball(4.58*s+.56*sin(t*2.4),2.84+.119*t,z+3+.51*cos(t*2.4),.463,.64,.49,r.choice(['57723b','405e36','879044']),7,5)
+# Retain major volumes in the distance while dropping wires, foliage and trims.
+near=g.rows[:]
 save('paona')
+for i in range(0,len(near),3):
+ a,b,c=near[i:i+3]
+ if max(abs(a[j]-b[j])+abs(b[j]-c[j]) for j in range(3))>1.38 and a[6]!=5:
+  g.rows.extend([a,b,c])
+save('block_far')
 
 for j in range(3):
  def rim(i):
@@ -133,3 +162,76 @@ for j in range(-8,9):
  box(4*j,h/2,-65-abs(j),4,h,5,'a79d8b',4)
  for k in range(2):box(4*j,1.8+k*2.7,-62.43-abs(j),2.98,1.11,.1,glass,1)
 save('hills')
+# Heritage terminal. Map details from the museum reference onto arches in relief.
+def mapped(pts,uv):
+ for j in (0,1,2,2,3,0):
+  u,v=uv[j];g.rows.append((*pts[j],255,255,255,24+u/640,v/480))
+terra='ad5135'
+cream='fff2d3'
+box(0,3,-2,28,5.9,3,terra,4)
+box(0,.31,.22,29,.61,6.4,'a47253')
+for j in range(5):box(0,.055+j*.123,4.65-j*.32,5.7,.119,.44,'b8afa0')
+for j in range(-3,4):
+ x=j*3.8
+ box(x,2.34,-.433,1.68,3.55,.16,'2f2822')
+ for k in range(8):box(x-.71+k*.2,2.35,-.31,.182,3.47,.14,'5d3b29')
+ for k in (1.,3.47):box(x,k,-.204,1.61,.079,.05,'201f1b')
+ for k in range(16):
+  def arch(i,r,z):
+   a=pi*i/16
+   return (x+cos(a)*r,3.48+sin(a)*r*.9,z)
+  for ri,ro,z,col in [(1.37,1.58,2.43,terra),(1.58,1.65,2.46,cream),(1.65,1.86,2.4,terra)]:
+   face(arch(k,ri,z),arch(k+1,ri,z),arch(k+1,ro,z),arch(k,ro,z),col)
+  face(arch(k,1.37,2.44),arch(k+1,1.37,2.44),arch(k+1,1.37,1.78),arch(k,1.37,1.78),'68331e')
+  a=arch(k,1.85,2.33);b=arch(k+1,1.85,2.33)
+  face(a,b,(b[0],5.33,2.33),(a[0],5.33,2.33),terra,4)
+ if j:
+  for k in range(10):ball(x+.36*k-1.66,.61,3.98,.44,r.uniform(.35,.66),.55,r.choice(['526429','788438','3f5629']),7,5)
+for j in range(8):
+ x=(j-3.5)*3.8
+ box(x,2.93,2.07,1.067,4.85,.63,terra)
+ mapped([(x-.54,3.48,2.405),(x+.54,3.48,2.405),(x+.54,.58,2.405),(x-.54,.58,2.405)],[(124,88),(198,94),(196,346),(114,340)])
+ for y,w,h in [(.65,1.33,.22),(1.32,1.21,.09),(3.44,1.26,.14),(3.59,1.4,.12),(5.36,1.34,.13)]:
+  box(x,y,2.03,w,h,.94,cream)
+ if j in (0,3,4,7):
+  box(x,5.69,2.09,.93,.54,.8,terra)
+  lathe(x,5.96,2.09,[(0,.41),(.16,.36),(.25,.22),(.44,.29),(.96,0)],cream,16)
+box(0,5.45,.3,28.55,.18,5.07,'264440')
+box(0,5.3,2.44,28.36,.099,.3,cream)
+for x in [-14.6,14.6]:
+ for z in [-1,3,7]:g.tree(x,z,1.45)
+box(0,.017,5,54,.022,13,'bfb39b',6)
+for side in (-1,1):
+ box(side*12,.103,7.19,15.4,.16,7.63,'b9b59e',6)
+ for j in range(8):
+  x=side*(5.3+j*1.52)
+  pole(x,.16,6.04,.088,.62,'333537',0,10)
+  pole(x,.618,6.04,.093,.079,'f8dc9c',0,10)
+  if j%2:ball(x,.41,5.3,.96,.39,.48,'50652c',9,5)
+ for j in range(10):
+  box(side*4.21,.161,3.83+j*.74,.26,.31,.718,iv if j%2 else black)
+ for j in range(2):
+  x=side*(7+j*4.4)
+  box(x,.58,8.55,2.25,.131,.51,wood)
+  for t in [-.86,.86]:box(x+t,.38,8.55,.107,.45,.39,metal)
+box(0,5.695,2.81,5.98,.6,.199,'174e42')
+save('museum')
+# One road surface and a single batch of markings.
+box(0,-.184,-53,410,.32,290,'65724b')
+box(0,.005,-53,9.3,.08,144,'565d60',15)
+for j in range(24):box(0,.054,9-j*5,.091,.009,2.31,'e2dbbc')
+for z in [-8,-37,-72,-95]:
+ for j in range(14):box(-3.64+j*.56,.055,z,.31,.01,1.65,'dad4bf')
+save('lane')
+# Mid-distance walkers retain animated limbs.
+for i in range(3):
+ for s in [-1,1]:
+  g.tag=s
+  box(0,.469,.09*s,.13,.84,.13,'453742')
+  g.tag=2*s
+  box(0,1.091,.221*s,.094,.531,.105,'ae795c')
+ g.tag=0
+ lathe(0,.82,0,[(0,.168),(.52,.23),(.6,.105)],['a9473d','478179','e0b34e'][i],7,0,.74,1)
+ ball(0,1.58,0,.115,.16,.12,'bc824b',6)
+ ball(-.025,1.676,0,.127,.09,.126,'252020',6)
+ save('distant'+str(i))

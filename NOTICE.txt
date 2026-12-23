@@ -243,3 +243,10 @@ The upper-storey photographic inserts in avenue.meshbin also adapt 8.jpg under C
 The hall and counter photo textures and Paona textile inserts use crops, UV
 projections and lighting adjustments. Photos and adaptations are CC BY-SA 3.0.
 https://creativecommons.org/licenses/by-sa/3.0/
+
+3.5 Imphal route. Both photographs by PP Yoonus via Wikimedia Commons.
+13.jpg  Kangla Fort Complex, Imphal (216).jpeg  https://commons.wikimedia.org/?curid=30304322
+14.jpg  Pouna.jpeg  https://commons.wikimedia.org/?curid=29985207
+Museum masonry, portico and Paona shop textures are cropped, relit and
+perspective-adjusted. Photographs and their adaptations are CC BY-SA 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/

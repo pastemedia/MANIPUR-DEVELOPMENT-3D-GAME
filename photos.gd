@@ -53,4 +53,6 @@ const SOURCES=[
  ["Herojit th","CC BY-SA 3.0","https://commons.wikimedia.org/?curid=29920669","NC Imphal Shopping 20131103 2.jpg"]
  ,["PP Yoonus","CC BY-SA 3.0","https://commons.wikimedia.org/?curid=30304728","Imphal, Manipur (84).jpeg"],
  ["PP Yoonus","CC BY-SA 3.0","https://commons.wikimedia.org/?curid=29984973","Ima Market, imphal.jpeg"]
+ ,["PP Yoonus","CC BY-SA 3.0","https://commons.wikimedia.org/?curid=30304322","Kangla Fort Complex, Imphal (216).jpeg"],
+ ["PP Yoonus","CC BY-SA 3.0","https://commons.wikimedia.org/?curid=29985207","Pouna.jpeg"]
 ]
