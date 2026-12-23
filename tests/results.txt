@@ -1,0 +1,144 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS initial budget
+PASS connectivity
+PASS mission and grant
+PASS duplicate rejected
+PASS July event
+PASS save
+PASS roundtrip
+PASS relief cost
+PASS flood recovery
+PASS flood prevention
+PASS winning election
+PASS neglected districts
+PASS sandbox
+PASS overdraft rejection
+PASS policy discount
+PASS reject invalid save
+PASS public land tradeoff
+PASS festival returns
+PASS mobile clinics
+PASS every project and district
+PASS site prerequisite
+PASS v1 save migration
+PASS circuit grant
+PASS heritage jobs and revenue
+PASS no duplicate site funding
+PASS site persistence
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+dims (1440.0, 1440.0)
+PASS toolbar
+PASS project selection
+PASS purchase
+PASS mission shortcut
+PASS state overview
+PASS state labels 14
+PASS two-finger zoom and rotation
+PASS all 20 project visuals
+PASS resolve Monsoon
+PASS resolve Festival season
+PASS resolve Land auction
+PASS resolve Rural services
+PASS resolve Year in review
+PASS resolve Election lost
+PASS resolve Re-elected
+PASS tour 0
+PASS tour 1
+PASS tour 2
+PASS tour 3
+PASS tour 4
+PASS tour 5
+PASS lake alignment
+PASS OSM atlas and traffic
+PASS offline photo and source 0
+PASS offline photo and source 1
+PASS offline photo and source 2
+PASS offline photo and source 3
+PASS offline photo and source 4
+PASS offline photo and source 5
+PASS offline photo and source 6
+PASS offline photo and source 7
+PASS offline photo and source 8
+PASS offline photo and source 9
+PASS offline photo and source 10
+PASS street texture and pause 0
+PASS return to street 0
+PASS street texture and pause 1
+PASS return to street 1
+PASS street texture and pause 2
+PASS return to street 2
+PASS street texture and pause 3
+PASS return to street 3
+PASS street texture and pause 4
+PASS return to street 4
+PASS street texture and pause 5
+PASS return to street 5
+PASS far map detail restored
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS v2 migration
+PASS incomplete request rejected
+PASS grant tier 0
+PASS one reward per quarter 0
+PASS grant tier 1
+PASS one reward per quarter 1
+PASS grant tier 2
+PASS one reward per quarter 2
+PASS three consecutive grants
+PASS missed quarter
+PASS survey limited to one grant per month
+PASS v3 progress roundtrip
+PASS request navigates to project
+PASS claim from request panel
+PASS street camera 0
+PASS street camera 1
+PASS street camera 2
+PASS street camera 3
+PASS street camera 4
+PASS street camera 5
+PASS night rain
+PASS mist
+PASS clock progression
+PASS paused clock
+PASS survey button input
+PASS survey timeout and retry
+PASS battery mode
+PASS five visible targets earn a grant
+PASS survey duplicate blocked
+PASS map camera restored
+PASS weather event interrupts street view
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS 3.1 save migration
+PASS lodge requires boats
+PASS fund boats
+PASS prevent duplicate spending
+PASS habitat gate
+PASS restore then expand
+PASS district results
+PASS state results
+PASS save projects
+PASS restore built pier
+PASS monthly revenue
+PASS invalid duplicates
+PASS budget limit
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS route camera
+PASS accelerate
+PASS open street reference
+PASS photo freezes driving
+PASS return to route
+PASS overshoot
+PASS reset
+PASS timeout
+PASS three perfect pickups rain 0.0
+PASS one monthly grant
+PASS three perfect pickups rain 1.0
+PASS one monthly grant
+PASS restore route reward
+PASS new month
+PASS restore camera and speed
+PASS landmark scene after route

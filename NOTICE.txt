@@ -1,0 +1,238 @@
+Game code and generation scripts
+MIT License
+
+Copyright (c) 2026 Manipur Chief Minister contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Original game art, models, interface icons and crest © 2026 Manipur Chief Minister contributors. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+State mask adapted and simplified from DataMeet Community Maps of India, States/Admin2. CC BY 4.0, https://github.com/datameet/maps/tree/master/States
+Terrain derived from Mapzen Terrain Tiles (Terrarium), via AWS Open Data, including NASA SRTM. Heights resampled, smoothed and vertically exaggerated. Attribution and source terms at https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+The game uses approximate locations and illustrative roads, water and buildings. It is not an official map.
+
+Godot Engine and third-party licences
+https://godotengine.org/license/
+https://github.com/godotengine/godot/blob/4.7.2-stable/COPYRIGHT.txt
+
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Noto
+Upstream-Contact: https://github.com/googlei18n/noto-fonts/issues
+ http://groups.google.com/group/noto-font
+Source: https://github.com/googlei18n/noto-fonts
+
+Files: *
+Copyright:
+  2010,2012-2020, Google Inc.
+  2015-2020, Google LLC.
+License-Grant:
+ This Font Software is licensed under the SIL Open Font License,
+ Version 1.1.
+License: OFL-1.1
+
+Files:
+ debian/*
+Copyright:
+  2013-2020, Jonas Smedegaard <dr@jones.dk>
+  2020, Purism, SPC
+  2013, Vasudev Kamath <kamathvasudev@gmail.com>
+License-Grant:
+ This program is free software;
+ you can redistribute it and/or modify it
+ under the terms of the GNU General Public License
+ as published by the Free Software Foundation;
+ either version 3, or (at your option) any later version.
+License: GPL-3+
+
+Files:
+ debian/NotoMono/NotoMono-Regular.ttf
+Copyright:
+  2007, Google Inc.
+License-Grant:
+ This Font Software is licensed under the SIL Open Font License,
+ Version 1.1.
+License: OFL-1.1
+
+License: OFL-1.1
+ PREAMBLE
+ .
+ The goals of the Open Font License (OFL) are to stimulate
+ worldwide development of collaborative font projects,
+ to support the font creation efforts
+ of academic and linguistic communities,
+ and to provide a free and open framework
+ in which fonts may be shared and improved
+ in partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied,
+ modified and redistributed freely
+ as long as they are not sold by themselves.
+ The fonts, including any derivative works,
+ can be bundled, embedded,
+ redistributed and/or sold with any software
+ provided that any reserved names are not used
+ by derivative works.
+ The fonts and derivatives, however,
+ cannot be released under any other type of license.
+ The requirement for fonts to remain under this license
+ does not apply to any document
+ created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ .
+ "Font Software" refers to the set of files
+ released by the Copyright Holder(s) under this license
+ and clearly marked as such.
+ This may include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such
+ after the copyright statement(s).
+ .
+ "Original Version" refers to the collection
+ of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative
+ made by adding to, deleting, or substituting --
+ in part or in whole --
+ any of the components of the Original Version,
+ by changing formats
+ or by porting the Font Software to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer,
+ technical writer or other person
+ who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ .
+ Permission is hereby granted, free of charge,
+ to any person obtaining a copy of the Font Software,
+ to use, study, copy, merge, embed, modify, redistribute,
+ and sell modified and unmodified copies of the Font Software,
+ subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components,
+ in Original or Modified Versions,
+ may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software
+ may be bundled, redistributed and/or sold with any software,
+ provided that each copy contains the above copyright notice
+ and this license.
+ These can be included either as stand-alone text files,
+ human-readable headers or in the appropriate
+ machine-readable metadata fields within text or binary files
+ as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use
+ the Reserved Font Name(s)
+ unless explicit written permission is granted
+ by the corresponding Copyright Holder.
+ This restriction only applies to the primary font name
+ as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s)
+ or the Author(s) of the Font Software
+ shall not be used to promote,
+ endorse or advertise any Modified Version,
+ except to acknowledge the contribution(s)
+ of the Copyright Holder(s) and the Author(s)
+ or with their explicit written permission.
+ .
+ 5) The Font Software,
+ modified or unmodified, in part or in whole,
+ must be distributed entirely under this license,
+ and must not be distributed under any other license.
+ The requirement for fonts to remain under this license
+ does not apply to any document
+ created using the Font Software.
+ .
+ TERMINATION
+ .
+ This license becomes null and void
+ if any of the above conditions are not met.
+ .
+ DISCLAIMER
+ .
+ THE FONT SOFTWARE IS PROVIDED "AS IS",
+ WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+ INCLUDING BUT NOT LIMITED TO
+ ANY WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.
+ IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE
+ FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT,
+ INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ ARISING FROM, OUT OF THE USE OR INABILITY TO USE
+ THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+
+License: GPL-3+
+License-Reference: /usr/share/common-licenses/GPL-3
+
+Version 2 geography
+Contains modified Copernicus Sentinel data (2025), Sentinel-2C, 26 February 2025, tiles 46REN and 46RFN via AWS Earth Search. Imagery is projected, cropped and colour corrected. https://dataspace.copernicus.eu/
+Roads, rivers, building footprints, Loktak Lake geometry and site locations © OpenStreetMap contributors, available under the Open Database License 1.0. https://www.openstreetmap.org/copyright
+Extract via Geofabrik North-Eastern Zone. https://download.geofabrik.de/asia/india/north-eastern-zone/
+The adapted data in tools/osm.ndjson, art/traffic.json, art/atlas.bin, art/lake.png and site coordinates are available under ODbL 1.0. https://opendatacommons.org/licenses/odbl/1-0/
+Building shapes are extrusions with estimated heights where levels are absent. Landmark models and landscaping are artistic interpretations. Roads are simplified and widened for visibility. Project sites are fictional.
+
+Version 3
+Street scenes, meshes, vehicles, people, weather and procedural artwork © 2026 Manipur Chief Minister contributors. CC BY 4.0. Streets are illustrative reconstructions around the six heritage sites. The scene generator and game code are MIT licensed.
+
+Version 3.1 — Photography and texture credits
+These photographs and their UV-mapped adaptations retain the individual Creative Commons Attribution-ShareAlike licences below. Source images from Wikimedia Commons. Modifications include projection, mesh fitting, rendered lighting and texture sampling. No photographer endorses this game.
+art/photos/0.jpg — The Kangla Gate.JPG by Mongyamba. https://commons.wikimedia.org/?curid=4296135
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+art/photos/1.jpg — FB7A9290.jpg by Bimal thongam. https://commons.wikimedia.org/?curid=72400283
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+art/photos/2.jpg — Imphal, Manipur (62).jpeg by PP Yoonus. https://commons.wikimedia.org/?curid=30304801
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+art/photos/3.jpg — Imphal War cemetery.jpg by Herojit th. https://commons.wikimedia.org/?curid=30005522
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+art/photos/4.jpg — INA Memorial, Moirang, Manipur (12).jpeg by PP Yoonus. https://commons.wikimedia.org/?curid=30221194
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+art/photos/5.jpg — Imphal airport.jpg by Herojit th. https://commons.wikimedia.org/?curid=30018423
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+art/photos/6.jpg — Loktak Lake,Manipur,India 01.jpg by Harvinder Chandigarh. https://commons.wikimedia.org/?curid=54783144
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+art/photos/7.jpg — The Loktak Lake.jpg by Sudiptorana. https://commons.wikimedia.org/?curid=49809467
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+Street material photography
+Asphalt 02 and Red Brick 03, Poly Haven, CC0.
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/red_brick_03
+
+Loktak pier timber texture. Wood Table 001 by Poly Haven, CC0.
+https://polyhaven.com/a/wood_table_001
+Loktak pier animated photograph uses image 6 above, adapted under CC BY-SA 4.0.
+
+3.3 Imphal route references and gallery. Wikimedia Commons, CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
+8.jpg   PP Yoonus, Imphal, Manipur (208).jpeg, Pouna Bazar Market, Imphal.
+https://commons.wikimedia.org/?curid=30304964
+The Paona shopfront mesh and photo-mapped appearance are cropped, perspective-adjusted adaptations of 8.jpg under CC BY-SA 3.0.
+9.jpg   Herojit th, NC Imphal Shopping 20131103 1.jpg, vehicle reference.
+https://commons.wikimedia.org/?curid=29920670
+10.jpg  Herojit th, NC Imphal Shopping 20131103 2.jpg, crowd and clothing reference.
+https://commons.wikimedia.org/?curid=29920669
+
+The upper-storey photographic inserts in avenue.meshbin also adapt 8.jpg under CC BY-SA 3.0. The three original photographs remain in the in-game gallery.
