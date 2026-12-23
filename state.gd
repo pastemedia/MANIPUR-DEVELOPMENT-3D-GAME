@@ -23,7 +23,7 @@ const ITEMS = [
  ["Flood shelter","Safety",70,2,210,2],["Forest nursery","Nature",38,1,130,4],
  ["Sports academy","Education",100,2,340,2],["Technology park","Trade",225,5,1500,3]]
 const FILE="user://manipur-v1.json"
-var s={"ride":-1,"lake":[],"version":1,"survey":-1,"claimed":-1,"streak":0,"contracts":0,"sites":[],"funds":1000,"month":0,"population":3000000,"works":[],"loss":0,
+var s={"stalls":[],"leased":-1,"ride":-1,"lake":[],"version":1,"survey":-1,"claimed":-1,"streak":0,"contracts":0,"sites":[],"funds":1000,"month":0,"population":3000000,"works":[],"loss":0,
  "policy":"Balanced","event":"","wins":0,"sandbox":false,"intro":false,"grant":false,"flood":-1,"land":0,"mandate":0}
 var events=[]
 func has(d,k):
@@ -78,6 +78,11 @@ func metrics(d,preview=-1):
    if k==DISTRICTS[d][3]:trust+=4
   if k=="Nature":eco+=15
   if k in ["Roads","Trade","Housing"]:eco-=8
+ if d==0 and not s.stalls.is_empty():
+  var trade=market_yield(s.stalls)
+  jobs+=trade[0]
+  net+=trade[1]
+  trust+=trade[2]
  if d==1:
   var projects=s.lake
   if preview>=0 and preview not in projects:projects=s.lake+[preview]
@@ -190,6 +195,13 @@ func restore(path=FILE):
  if not FileAccess.file_exists(path):return false
  var data=JSON.parse_string(FileAccess.get_file_as_string(path))
  if typeof(data)!=TYPE_DICTIONARY or data.get("version")!=1:return false
+ if not data.has("stalls"):data.stalls=[]
+ if not data.has("leased"):data.leased=-1
+ if typeof(data.stalls)!=TYPE_ARRAY or data.stalls.size() not in [0,3]:return false
+ for j in data.stalls.size():
+  var stall=data.stalls[j]
+  if typeof(stall) not in [TYPE_INT,TYPE_FLOAT] or stall!=int(stall) or stall<0 or stall>2:return false
+  data.stalls[j]=int(stall)
  if not data.has("ride"):data.ride=-1
  if not data.has("lake"):data.lake=[]
  if typeof(data.lake)!=TYPE_ARRAY:return false
@@ -215,6 +227,7 @@ func restore(path=FILE):
    if typeof(data[k]) not in [TYPE_INT,TYPE_FLOAT]:return false
    data[k]=int(data[k])
   elif typeof(data[k])!=typeof(s[k]):return false
+ if data.leased< -1 or data.leased>data.month or (data.stalls.is_empty()!=(data.leased==-1)):return false
  if data.flood< -1 or data.flood>=16 or data.month<0:return false
  if data.event=="Monsoon" and data.flood<0:return false
  for w in data.works:
@@ -307,3 +320,32 @@ func route_grant(stops,precise):
  s.ride=s.month
  s.funds+=grant
  return grant
+
+const GOODS=["Handloom","Produce","Fish"]
+const MARKET_COST=54
+func demand():
+ return [1,2,0,1,0,2][int(s.month/3.)%6]
+func market_yield(layout):
+ var jobs=0
+ var net=0
+ var trust=0
+ for i in layout:
+  jobs+=[85,45,115][i]
+  net+=[2,0,1][i]
+  trust+=[0,2,0][i]
+  if i==demand():net+=2
+ if layout.count(demand())==2:net+=3
+ if layout.has(0) and layout.has(1) and layout.has(2):trust+=4
+ if layout.has(2) and has(0,"Roads") and s.flood!=0:net+=2
+ return [jobs,net,trust]
+func lease_market(layout):
+ if layout.size()!=3 or s.leased==s.month or s.event!="":return false
+ for i in layout:
+  if typeof(i)!=TYPE_INT or i<0 or i>2:return false
+ if s.stalls.is_empty():
+  if s.funds<MARKET_COST:return false
+  s.funds-=MARKET_COST
+ elif s.stalls==layout:return false
+ s.stalls=layout.duplicate()
+ s.leased=s.month
+ return true

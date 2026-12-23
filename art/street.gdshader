@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled,specular_schlick_ggx;
 uniform sampler2D shops : source_color,filter_linear_mipmap,repeat_disable;
+uniform sampler2D weaves : source_color,filter_linear_mipmap,repeat_disable;
 varying vec2 storefront;
 uniform sampler2D asphalt : source_color,filter_linear_mipmap,repeat_enable;
 uniform sampler2D brick_map : source_color,filter_linear_mipmap,repeat_enable;
@@ -40,7 +41,7 @@ void fragment(){
  float noise=grain(floor(uv*48.0))-.5;
  base*=1.+noise*.085;
  if(kind>=20.){
-  base=texture(shops,storefront).rgb*1.14;
+  base=kind>21.5 ? texture(weaves,storefront-vec2(2.,0.)).rgb*1.34 : texture(shops,storefront).rgb*1.14;
   light+=base*(.18+dark*.44);
  }else if(kind==1. || kind==9.){
   float lit=step(.32,grain(floor(p.xy*.34)));

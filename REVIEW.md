@@ -32,3 +32,16 @@ My subjective ratings use the street legibility of Cities: Skylines and the stop
 I compared the route with the three gallery photographs. The initial street ended against bare sky and every shop was shuttered. The second pass added distant hills and buildings, market displays, shop lettering, glass reflections and a wider camera. I also fixed a leaked mesh instance when leaving the route. The final daylight, pickup and rainy night renders used the assets extracted from the Android package in desktop Godot. The scene still repeats, people and vehicles remain simplified, and the sky and traffic are simulated. It has not been profiled on a phone.
 
 The five automated suites passed 133 checks. The APK carries the 3.2 signing certificate, 21 street meshes and all 11 photographs.
+
+## 3.4 market review
+
+I used the visible production choices in Anno 1800 and the readable budget forecasts in Cities: Skylines as benchmarks. These are subjective ratings for the Imphal market experience.
+
+| Criterion | 3.3 | 3.4 |
+|---|---:|---:|
+| Market resemblance and material detail | 5/10 | 7/10 |
+| Market management and feedback | 3/10 | 8/10 |
+
+The first pass repeated the same people behind adjacent stalls and aligned district effects as if they applied to separate counters. I replaced those panels with a continuous photographic view, textured the sides of the folded cloth, adjusted the lighting and grouped the figures in a single market total. I verified the wide and close-up views in desktop Godot using the exported APK assets. The background vendors are part of a static photo. The modeled goods still have simplified shapes.
+
+All 154 checks passed. The package includes 25 mesh files and 13 photographs. Its signature matches 3.3. The Android build has not been tested on a physical phone.

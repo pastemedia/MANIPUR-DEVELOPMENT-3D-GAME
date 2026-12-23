@@ -79,7 +79,7 @@ func test():
  app.visit(-1)
  verify(app.world.inside(Vector2(-9,15)) and not app.world.inside(Vector2(4,-12)),"lake alignment")
  verify(app.world.layer_nodes[4].size()>0 and app.world.traffic.size()>0,"OSM atlas and traffic")
- for i in 11:
+ for i in 13:
   app.show_photo(i)
   await process_frame
   var texture=load("res://art/photos/%d.jpg"%i)

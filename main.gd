@@ -82,6 +82,18 @@ func _ready():
  if testing:
   await get_tree().process_frame
   await snap("game")
+  if OS.get_cmdline_user_args().has("hall"):
+   enter_hall()
+   await snap("ima34")
+   inspect_counter(1)
+   hall.frame(1.)
+   await snap("produce34")
+   cycle_counter(0)
+   apply_layout()
+   toast.hide()
+   await snap("market34")
+   get_tree().quit()
+   return
   if OS.get_cmdline_user_args().has("auto"):
    enter_route()
    await snap("auto33")
@@ -256,7 +268,7 @@ func _notification(what):
  if what==NOTIFICATION_WM_GO_BACK_REQUEST and is_node_ready():
   back_button()
 func back_button():
- if panel=="Photo" and lake_return:open("Lake")
+ if panel=="Photo" and photo_return!="":open(photo_return)
  elif street_mode and panel=="":visit(tour)
  else:open("Menu" if panel=="" else "")
 func open(name):
@@ -275,7 +287,7 @@ func comma(n):
   t=t.left(-2)
  return t+","+rem
 func redraw():
- world.visible=not street_mode and panel!="Lake"
+ world.visible=not street_mode and panel not in ["Lake","Hall"]
  var ratio=.68 if battery else (.85 if OS.has_feature("android") else 1.)
  if ratio!=last_scale:
   get_viewport().scaling_3d_scale=ratio
@@ -335,6 +347,7 @@ func redraw():
   circuit()
   sky_controls()
   button(hud,"Photo gallery",w-323,181,210,54,show_photo.bind(tour if tour>=0 else 6),NAVY,MINT,"Tourism",17)
+  button(hud,"Ima Keithel",w-323,380,210,58,enter_hall,NAVY,GOLD,"Trade",18)
   button(hud,"Auto route",w-323,311,210,58,enter_route,GOLD,INK,"Roads",19)
   button(hud,"Loktak pier",w-323,246,210,54,open.bind("Lake"),NAVY,GOLD,"Nature",18)
   var slot_y=(211 if compact else 430)+72 if tour<0 else 487
@@ -573,6 +586,7 @@ func dialog():
   "Sky":sky_picker()
   "Photo":photo_panel()
   "Lake":lake_panel()
+  "Hall":market_panel()
   "Build":
    var p=sheet("Build in "+d[0],"₹"+comma(s.funds)+" Cr available    •    Local priority: "+d[3]+"    •    Scroll for all 20 projects",874,683)
    button(p,"Change district",634,21,152,44,open.bind("Districts"),TEAL,PAPER,"",16)
@@ -1036,15 +1050,15 @@ func count_vehicle(j):
   redraw()
 
 var photograph=0
-var lake_return=false
+var photo_return=""
 const Gallery=preload("res://photos.gd")
 func show_photo(index):
- if panel!="Photo":lake_return=panel=="Lake"
+ if panel!="Photo":photo_return=panel if panel in ["Lake","Hall"] else ""
  photograph=posmod(index,Gallery.SOURCES.size())
  open("Photo")
 func photo_panel():
  var credit=Gallery.SOURCES[photograph]
- var names=["Kangla Gate","Shree Govindajee Temple","Nupi Keithel","Imphal War Cemetery","INA Memorial, Moirang","Imphal Airport","Loktak Lake","Loktak Lake • Floating phumdis","Paona Bazaar, Imphal","Imphal • Auto stand","Imphal • Market crowds"]
+ var names=["Kangla Gate","Shree Govindajee Temple","Nupi Keithel","Imphal War Cemetery","INA Memorial, Moirang","Imphal Airport","Loktak Lake","Loktak Lake • Floating phumdis","Paona Bazaar, Imphal","Imphal • Auto stand","Imphal • Market crowds","Ima Keithel • Handloom","Ima Keithel • Produce and fish"]
  var w=dims.x
  var h=dims.y
  var back=box(modal,0,0,w,h,Color("081c22"),0)
@@ -1055,13 +1069,13 @@ func photo_panel():
  pic.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
  place(back,pic,94,85,w-188,h-184)
  txt(back,names[photograph],30,14,w-460,55,29,PAPER)
- txt(back,"PHOTO   %02d / 11"%(photograph+1),w-335,17,220,48,18,MINT,true,true)
- button(back,"",w-84,11,60,60,open.bind("Lake" if lake_return else ""),TEAL,PAPER,"close")
+ txt(back,"PHOTO   %02d / %02d"%[photograph+1,Gallery.SOURCES.size()],w-335,17,220,48,18,MINT,true,true)
+ button(back,"",w-84,11,60,60,open.bind(photo_return),TEAL,PAPER,"close")
  button(back,"‹",18,h*.5-39,64,78,show_photo.bind(photograph-1),TEAL,PAPER,"",38)
  button(back,"›",w-82,h*.5-39,64,78,show_photo.bind(photograph+1),TEAL,PAPER,"",38)
  txt(back,"© "+credit[0]+"    •    "+credit[1]+"    •    Wikimedia Commons",30,h-89,w-415,38,19,PAPER)
  txt(back,credit[3]+"    •    "+credit[2],30,h-49,w-415,29,15,MINT,false)
- button(back,"Return to route" if riding else "Return to pier" if lake_return else "Return to street" if street_mode else "Return to map",w-291,h-81,260,61,open.bind("Lake" if lake_return else ""),GOLD,INK)
+ button(back,"Return to route" if riding else "Return to market" if photo_return=="Hall" else "Return to pier" if photo_return=="Lake" else "Return to street" if street_mode else "Return to map",w-291,h-81,260,61,open.bind(photo_return),GOLD,INK)
 
 var lake_id=1
 func lake_select(i):
@@ -1234,3 +1248,93 @@ func refresh_ride():
   pedal_button.set_meta("state",text+str(cue))
   var bg=MINT if cue and r.drive else (Color("ffa17d") if r.drive else GOLD)
   for k in ["normal","hover","pressed"]:pedal_button.add_theme_stylebox_override(k,style(bg,20))
+
+var hall
+var layout=[]
+var close_counter=-1
+var booth_labels=[]
+var trading_stats=[]
+var confirm_trade
+var trade_status
+var trade_note
+func enter_hall():
+ close_counter=-1
+ layout=[0,1,2] if game.s.stalls.is_empty() else game.s.stalls.duplicate()
+ open("Hall")
+func market_panel():
+ var w=dims.x
+ var h=dims.y
+ var bg=box(modal,0,0,w,h,INK,0)
+ bg.mouse_filter=Control.MOUSE_FILTER_STOP
+ var frame=place(bg,SubViewportContainer.new(),0,88,w,h-306)
+ frame.stretch=true
+ frame.stretch_shrink=2 if battery else 1
+ var vp=SubViewport.new()
+ vp.own_world_3d=true
+ frame.add_child(vp)
+ hall=preload("res://market.gd").new()
+ vp.add_child(hall)
+ txt(bg,"IMA KEITHEL",25,8,275,42,29,PAPER)
+ txt(bg,"IMPHAL WEST   /   "+MONTHS[game.s.month%12].to_upper(),27,47,270,28,15,MINT)
+ txt(bg,"High demand   •   "+Sim.GOODS[game.demand()],288,8,540,37,22,GOLD)
+ txt(bg,"Two in demand earn ₹3 Cr extra. Three different goods add 4 trust.",288,44,650,31,16,PAPER,false)
+ button(bg,"Real photos",w-463,15,184,56,show_photo.bind(11),TEAL,PAPER,"Tourism",17)
+ button(bg,"Wide view",w-268,15,164,56,inspect_counter.bind(-1),TEAL,PAPER,"",17)
+ button(bg,"",w-85,15,60,56,open.bind(""),PAPER,INK,"close")
+ var deck=box(bg,0,h-218,w,218,PAPER,0)
+ var col=(w-470)/3.
+ booth_labels.clear()
+ trading_stats.clear()
+ for j in 3:
+  var x=22+j*col
+  var row=box(deck,x,18,col-12,110,Color("e5e9db"),14)
+  booth_labels.append(txt(row,"",15,5,col-95,46,21))
+  button(row,"",col-86,8,62,43,inspect_counter.bind(j),INK,PAPER,"plus")
+  if game.s.leased!=game.s.month:
+   button(row,"Change goods",9,58,col-30,44,cycle_counter.bind(j),TEAL,PAPER,"",17,10)
+  else:txt(row,"Operating",12,55,col-35,41,18,TEAL)
+ var totals_bar=box(deck,22,139,w-480,56,INK,13)
+ txt(totals_bar,"MARKET TOTAL",18,0,165,56,16,MINT)
+ var span=(w-660)/3.
+ for j in 3:trading_stats.append(txt(totals_bar,"",170+j*span,0,span,56,19,PAPER,true,true))
+ box(deck,w-438,18,1,176,Color("cdd3c7"),0)
+ trade_status=txt(deck,"",w-419,15,400,38,18,GREY,true,true)
+ confirm_trade=button(deck,"",w-412,59,384,68,apply_layout,GOLD,INK)
+ trade_note=txt(deck,"",w-427,134,414,68,16,GREY,true,true)
+ update_hall()
+func inspect_counter(j):
+ close_counter=-1 if close_counter==j else j
+ update_hall()
+func cycle_counter(j):
+ if game.s.leased==game.s.month:return
+ layout[j]=(layout[j]+1)%3
+ update_hall()
+func update_hall():
+ hall.update_goods(layout,close_counter)
+ var values=game.market_yield(layout)
+ var active=layout==game.s.stalls
+ for j in 3:
+  booth_labels[j].text="%d   %s"%[j+1,Sim.GOODS[layout[j]]]
+  trading_stats[j].text=["+%d jobs"%values[0],"+₹%d Cr / month"%values[1],"+%d local trust"%values[2]][j]
+ trade_status.text="Operating now" if active else "Projected market benefits"
+ var change=values[1]-(game.market_yield(game.s.stalls)[1] if not game.s.stalls.is_empty() else 0)
+ trade_note.text="₹%s Cr available    •    One plan per month"%comma(game.s.funds)
+ if layout.has(2):
+  trade_note.text+="\n"+("Road access adds ₹2 Cr for fish" if game.has(0,"Roads") and game.s.flood!=0 else "Open roads in Imphal West add ₹2 Cr for fish")
+ var caption="Approve changes"
+ if not active and not game.s.stalls.is_empty():trade_status.text="Monthly income change   %s₹%d Cr"%["+" if change>=0 else "−",absi(change)]
+ if game.s.stalls.is_empty():caption="Open market   •   ₹54 Cr" if game.s.funds>=Sim.MARKET_COST else "Insufficient funds"
+ if active:caption="Return to map"
+ wipe(confirm_trade)
+ txt(confirm_trade,caption,0,0,384,68,21,INK,true,true)
+func apply_layout():
+ if layout==game.s.stalls:
+  open("")
+  return
+ if not game.lease_market(layout):
+  notify("Opening the market requires ₹54 Cr")
+  return
+ save()
+ close_counter=-1
+ redraw()
+ notify("Ima Keithel   •   New stall plan in operation")

@@ -236,3 +236,10 @@ https://commons.wikimedia.org/?curid=29920670
 https://commons.wikimedia.org/?curid=29920669
 
 The upper-storey photographic inserts in avenue.meshbin also adapt 8.jpg under CC BY-SA 3.0. The three original photographs remain in the in-game gallery.
+
+3.4 Ima Keithel interiors. Both photos by PP Yoonus via Wikimedia Commons.
+11.jpg  Imphal, Manipur (84).jpeg  https://commons.wikimedia.org/?curid=30304728
+12.jpg  Ima Market, imphal.jpeg   https://commons.wikimedia.org/?curid=29984973
+The hall and counter photo textures and Paona textile inserts use crops, UV
+projections and lighting adjustments. Photos and adaptations are CC BY-SA 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/

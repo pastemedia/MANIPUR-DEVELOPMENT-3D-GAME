@@ -44,6 +44,7 @@ func is_route():return false
 func _ready():
  mat.shader=preload("res://art/street.gdshader")
  mat.set_shader_parameter("shops",preload("res://art/photos/8.jpg"))
+ mat.set_shader_parameter("weaves",preload("res://art/photos/11.jpg"))
  mat.set_shader_parameter("asphalt",preload("res://art/photos/asphalt_02.jpg"))
  mat.set_shader_parameter("brick_map",preload("res://art/photos/red_brick_03.jpg"))
  sky_mat.shader=preload("res://art/skies.gdshader")

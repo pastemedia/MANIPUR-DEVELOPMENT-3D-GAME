@@ -63,6 +63,8 @@ PASS offline photo and source 7
 PASS offline photo and source 8
 PASS offline photo and source 9
 PASS offline photo and source 10
+PASS offline photo and source 11
+PASS offline photo and source 12
 PASS street texture and pause 0
 PASS return to street 0
 PASS street texture and pause 1
@@ -142,3 +144,24 @@ PASS restore route reward
 PASS new month
 PASS restore camera and speed
 PASS landmark scene after route
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS 3.3 migration
+PASS invalid stalls
+PASS opening fee enforced
+PASS market opens from map
+PASS diversity trust bonus
+PASS preview without committing
+PASS two high demand goods
+PASS market reference
+PASS return preserves preview
+PASS opening charged once
+PASS in-month lock
+PASS West district totals
+PASS market roundtrip
+PASS monthly net applied
+PASS free next-month reassignment
+PASS new quarter
+PASS fish transport synergy
+PASS flood interrupts transport
+PASS invalid save rejected

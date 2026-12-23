@@ -1,12 +1,30 @@
-# Manipur • Chief Minister — 3.3
+# Manipur • Chief Minister — 3.4
 
 A free, offline 3D strategy prototype made with Godot 4.7.2 and Blender 4.3.2. The player governs a simulated Manipur in five-year terms. Original code is MIT and original art is CC BY 4.0. Photographs and photo-mapped adaptations retain their individual licences. See NOTICE.txt for image, geographic data, font and engine credits.
 
-The repository retains its original GPLv3 text in [LICENSE](LICENSE). The v3.3 game code and generator scripts retain their [MIT licence](LICENSE-MIT). See [NOTICE.txt](NOTICE.txt) for asset-specific terms.
+The repository retains its original GPLv3 text in [LICENSE](LICENSE). The v3.4 game code and generator scripts retain their [MIT licence](LICENSE-MIT). See [NOTICE.txt](NOTICE.txt) for asset-specific terms.
 
-![Paona Bazaar auto-rickshaw route in the v3.3 build](docs/Paona-3.3.png)
+![Ima Keithel in the v3.4 game](docs/Ima-Keithel-3.4.png)
 
 [Android downloads](https://github.com/pastemedia/MANIPUR-DEVELOPMENT-3D-GAME/releases) · [Test results](tests/results.txt) · [Visual review](REVIEW.md)
+
+## New in 3.4
+
+Open **Ima Keithel** from the map. Tap **Change goods** to cycle a counter between handloom, produce and fish. The **+** button moves the camera closer. **Real photos** opens the two new Imphal photographs and preserves your draft. All thirteen gallery images work offline.
+
+Opening the simulated market costs ₹54 crore once. One confirmed layout per game month is allowed. Later changes are free. The totals apply to Imphal West while the plan operates. The market earns money when the game month advances. Previewing goods never spends funds.
+
+| Counter | Jobs | Base net per month | Local trust |
+|---|---:|---:|---:|
+| Handloom | 85 | ₹2 Cr | 0 |
+| Produce | 45 | ₹0 Cr | +2 |
+| Fish | 115 | ₹1 Cr | 0 |
+
+Every quarter, demand changes. Each matching counter adds ₹2 Cr per month. Exactly two matches add a further ₹3 Cr per month. Carrying all three categories adds four local trust points. Selling fish with road access in Imphal West adds ₹2 Cr per month across the market. Flooding interrupts that bonus. The market does not replace the trade construction prerequisite for the heritage circuit.
+
+The hall is an artistic reconstruction. Two photographs by PP Yoonus supply interior views, textile surfaces and product details. Vendors in the background are part of the photographs. The furniture, produce, lights, columns and fish are procedural geometry. The Paona Bazaar driving route now includes photo-textured textiles as well. See [the credits](NOTICE.txt) for the original images and adaptation terms.
+
+Run `python3 tools/market.py` to regenerate the hall and stock meshes. Run `godot -- photo hall` in a graphical session to capture the wide view, a counter close-up and an approved layout.
 
 ## New in 3.3
 
@@ -34,7 +52,7 @@ The scene is an imagined daylight development on a licensed photograph of Loktak
 
 ## New in 3.1
 
-Street view and the nearest site on the close map now use 3D landmarks fitted to photographs. Tap **Real photo** in Street view to compare the model with its source. **Photo gallery** on the map and Real photo at Loktak pier open eleven offline photographs. The six structures use street-facing source imagery, with modeled depth and simplified sides. At wider zoom levels the map keeps its symbolic models. Vehicles, pedestrians and surrounding structures remain stylized. The map uses satellite imagery for the lake. Two lake photos are included in the gallery.
+Street view and the nearest site on the close map now use 3D landmarks fitted to photographs. Tap **Real photo** in Street view to compare the model with its source. **Photo gallery** on the map and Real photo at Loktak pier open thirteen offline photographs. The six structures use street-facing source imagery, with modeled depth and simplified sides. At wider zoom levels the map keeps its symbolic models. Vehicles, pedestrians and surrounding structures remain stylized. The map uses satellite imagery for the lake. Two lake photos are included in the gallery.
 
 The generator scripts use NumPy. From the project directory, run `python3 tools/paona.py` for traffic and street objects and `python3 tools/facades.py` for the six landmark meshes. All inputs for running the game are bundled. Photo coordinates are normalized to reference dimensions at mesh generation. Run `godot --headless --import` before testing. The command `godot -- photo photos` on a graphical Linux session runs the screenshot pass. The source pack contains original image files. Godot imports scaled versions with mipmaps to reduce memory use.
 
@@ -74,15 +92,16 @@ godot --headless -s tests/input.gd
 godot --headless -s tests/v3.gd
 godot --headless -s tests/lake.gd
 godot --headless -s tests/route.gd
+godot --headless -s tests/market.gd
 mkdir -p ../builds
-godot --headless --export-debug Android ../builds/Manipur-CM-3.3.apk
+godot --headless --export-debug Android ../builds/Manipur-CM-3.4.apk
 ```
 
 The Android export requires a matching Godot debug template, JDK, Android platform tools, build tools and a local debug keystore configured in Editor Settings. The export uses the built-in template without Gradle. No keys are included. A graphical session can run `godot -- photo full` on Linux for a scripted screenshot pass in /tmp. It skips loading and saving the campaign.
 
 ## Data and artwork
 
-The game ships with generated assets. To regenerate street assets, run `python3 tools/paona.py` with NumPy installed. Together the two generators write 21 binary meshes containing positions, normals, colours and material or animation identifiers. The shader animates arms and legs and switches windows and lamps with daylight. For a desktop render check use `godot -- photo v3` in a graphical Linux session. Test snapshots are written under /tmp. The six-scene isolated renderer is `godot -s tests/street.gd`. To regenerate the models use `blender -b -P tools/models.py`. Blender writes reusable glTF meshes to art. Game code batches the repeated models. Terrain uses a 361 × 361 grid at approximately 750 m per sample, a local equirectangular projection around 93.90° E, 24.70° N, exaggerated elevations and reduced detail at state scale.
+The game ships with generated assets. To regenerate street assets, run `python3 tools/paona.py` with NumPy installed. Together with tools/market.py and tools/facades.py the generators write 25 binary meshes containing positions, normals, colours and material or animation identifiers. The shader animates arms and legs and switches windows and lamps with daylight. For a desktop render check use `godot -- photo v3` in a graphical Linux session. Test snapshots are written under /tmp. The six-scene isolated renderer is `godot -s tests/street.gd`. To regenerate the models use `blender -b -P tools/models.py`. Blender writes reusable glTF meshes to art. Game code batches the repeated models. Terrain uses a 361 × 361 grid at approximately 750 m per sample, a local equirectangular projection around 93.90° E, 24.70° N, exaggerated elevations and reduced detail at state scale.
 
 To reproduce the relief image on Linux, install GDAL, NumPy, SciPy, Pillow and curl. Run the following in a fresh temporary workspace with the project as current directory.
 
